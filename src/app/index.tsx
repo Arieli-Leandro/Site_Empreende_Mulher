@@ -192,7 +192,7 @@ export default function TelaInicial() {
           style={[estilos.secao, { minHeight: alturaTela }]}
           onLayout={(e) => aoMedirSecao('inicio', e.nativeEvent.layout.y)}
         >
-          
+
           <Animated.View
             style={[
               estilos.conteudoDividido,
@@ -321,13 +321,13 @@ export default function TelaInicial() {
 
           {/* Botões de contato: troque os endereços pelos reais */}
           <View style={estilos.linhaContatos}>
-            <TouchableOpacity style={estilos.botaoPrincipal} onPress={() => abrirLink('mailto:contato@exemplo.com')}>
+            <TouchableOpacity style={estilos.botaoPrincipal} onPress={() => abrirLink('')}>
               <Text style={estilos.textoBotaoPrincipal}>E-mail</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={estilos.botaoContorno} onPress={() => abrirLink('https://instagram.com/seuperfil')}>
+            <TouchableOpacity style={estilos.botaoContorno} onPress={() => abrirLink('')}>
               <Text style={estilos.textoBotaoContorno}>Instagram</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={estilos.botaoContorno} onPress={() => abrirLink('https://wa.me/5543999999999')}>
+            <TouchableOpacity style={estilos.botaoContorno} onPress={() => abrirLink('')}>
               <Text style={estilos.textoBotaoContorno}>WhatsApp</Text>
             </TouchableOpacity>
           </View>
