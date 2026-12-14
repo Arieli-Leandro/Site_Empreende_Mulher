@@ -1,19 +1,29 @@
+import AntDesign from '@expo/vector-icons/AntDesign';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Image, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { cores } from '../constants/theme';
 import { Acao, MolduraFotoProps, Participante } from './type'; // Importa o tipo Participante do arquivo type.ts
-
-
 // Lista da equipe: para adicionar alguém, copie um bloco { ... } e cole abaixo
 const participantes: Participante[] = [
   {
-    nome: 'Teste',
-    funcao: 'teste',
-    tempoDeAtuacao: 'Desde 2023',
-    atividades: 'teste',
+    nome: 'Fernanda Cavicchioli Zola',
+    funcao: 'Coordenadora',
+    tempoDeAtuacao: '',
+    atividades: '',
   },
-  
+  {
+    nome: 'Daiane Chiroli',
+    funcao: 'Vice Coordenadora',
+    tempoDeAtuacao: '',
+    atividades: '',
+  },
+  {
+    nome: 'Arieli Leandro Gutierres',
+    funcao: 'Desenvolvimento web',
+    tempoDeAtuacao: 'Desde 2026',
+    atividades: 'Desenvolvimento de sites e aplicativos',
+  },  
 ];
 
 const acoes: Acao[] = [
@@ -100,6 +110,19 @@ export default function TelaInicial() {
     setIndiceParticipante((atual) => (atual - 1 + participantes.length) % participantes.length);
   }
 
+  // Estado do carrossel das ações: qual ação está aparecendo
+  const [indiceAcao, setIndiceAcao] = useState(0);
+
+  function proximaAcao() {
+    setIndiceAcao((atual) => (atual + 1) % acoes.length);
+  }
+
+  function acaoAnterior() {
+    setIndiceAcao((atual) => (atual - 1 + acoes.length) % acoes.length);
+  }
+
+const acaoAtual = acoes[indiceAcao];
+
   const participanteAtual = participantes[indiceParticipante];
 
   // Abre links externos (e-mail, Instagram, WhatsApp)
@@ -113,9 +136,7 @@ export default function TelaInicial() {
       <View style={estilos.areaBarraNavegacao} pointerEvents="box-none">
         <View style={estilos.barraNavegacao}>
           <TouchableOpacity style={estilos.logo} onPress={() => rolarParaSecao('inicio')}>
-            <View style={estilos.logo_imagem}>
-              <Image source={require('../../assets/images/logo_empreende.png')} style={{width: 45, height: 50}}/>
-            </View>
+            <Image source={require('../../assets/images/logo_empreende.png')} style={estilos.logo_imagem} resizeMode="contain"/>
             {telaLarga && <Text style={estilos.textoLogo}>Empreende + Mulher</Text>}
           </TouchableOpacity>
 
@@ -178,7 +199,11 @@ export default function TelaInicial() {
 
         {/* Ações do projeto*/}
         <View
-          style={[estilos.secao, { minHeight: alturaTela, backgroundColor: cores.rosaMuitoClaro }]}
+          style={[
+            estilos.secao,
+            estilos.secaoCentralizada,
+            { minHeight: alturaTela, backgroundColor: cores.rosaMuitoClaro },
+          ]}
           onLayout={(e) => aoMedirSecao('acoes', e.nativeEvent.layout.y)}
         >
           <Text style={[estilos.tituloSecao, { color: cores.roxoEscuro }]}>O que já fizemos</Text>
@@ -186,27 +211,43 @@ export default function TelaInicial() {
             Oficinas, atendimentos e encontros realizados até agora.
           </Text>
 
-          {acoes.map((acao, i) => (
-            // Alterna o lado da foto: ações pares com foto à esquerda, ímpares à direita
-            <View
-              key={acao.titulo}
-              style={[
-                estilos.linhaAcao,
-                { flexDirection: telaLarga ? (i % 2 === 0 ? 'row' : 'row-reverse') : 'column' },
-              ]}
-            >
+          <View style={estilos.carrossel}>
+            {/* Seta esquerda */}
+            <TouchableOpacity style={estilos.botaoSeta} onPress={acaoAnterior}>
+              <AntDesign name="left" color="#FFF" size={24} />
+            </TouchableOpacity>
+
+            {/* Conteúdo da ação atual: foto + texto */}
+            <View style={[estilos.conteudoAcao, { flexDirection: telaLarga ? 'row' : 'column' }]}>
               <MolduraFoto
-                foto={acao.foto}
+                foto={acaoAtual.foto}
                 texto="Colocar aqui imagem da ação"
-                largura={telaLarga ? 340 : Math.min(larguraTela - 48, 340)}
-                altura={220}
+                largura={telaLarga ? 340 : Math.min(larguraTela - 180, 340)}
+                altura={telaLarga ? 240 : 200}
               />
-              <View style={estilos.textoAcao}>
-                <Text style={estilos.tituloAcao}>{acao.titulo}</Text>
-                <Text style={estilos.descricaoAcao}>{acao.descricao}</Text>
+              <View style={estilos.textoAcaoCarrossel}>
+                <Text style={estilos.tituloAcao}>{acaoAtual.titulo}</Text>
+                <Text style={estilos.descricaoAcao}>{acaoAtual.descricao}</Text>
               </View>
             </View>
-          ))}
+
+            {/* Seta direita */}
+            <TouchableOpacity style={estilos.botaoSeta} onPress={proximaAcao}>
+              <AntDesign name="right" color="#FFF" size={24} />
+            </TouchableOpacity>
+          </View>
+
+          {/* Bolinhas abaixo: uma por ação */}
+          <View style={estilos.linhaBolinhas}>
+            {acoes.map((acao, i) => (
+              <TouchableOpacity
+                key={acao.titulo}
+                onPress={() => setIndiceAcao(i)}
+                hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
+                style={[estilos.bolinha, i === indiceAcao && estilos.bolinhaAtiva]}
+              />
+            ))}
+          </View>
         </View>
 
         {/*Equipe*/}
@@ -219,7 +260,7 @@ export default function TelaInicial() {
           <View style={estilos.carrossel}>
             {/* Seta esquerda */}
             <TouchableOpacity style={estilos.botaoSeta} onPress={participanteAnterior}>
-              <Text style={estilos.textoSeta}>‹</Text>
+              <AntDesign name="left" color="#FFF" size={24} />
             </TouchableOpacity>
 
             {/* Conteúdo do participante atual: retângulo em pé (foto) + texto */}
@@ -241,7 +282,7 @@ export default function TelaInicial() {
 
             {/* Seta direita */}
             <TouchableOpacity style={estilos.botaoSeta} onPress={proximoParticipante}>
-              <Text style={estilos.textoSeta}>›</Text>
+              <AntDesign name="right" color="#FFF" size={24} />
             </TouchableOpacity>
           </View>
 
@@ -281,6 +322,7 @@ export default function TelaInicial() {
             </TouchableOpacity>
           </View>
         </View>
+        
 
         {/*Footer*/}
         <View style={estilos.rodape}>
@@ -310,6 +352,7 @@ const estilos = StyleSheet.create({
 
   barraNavegacao: {
     width: '100%',
+    height: 60,
     maxWidth: 1100,
     flexDirection: 'row',
     alignItems: 'center',
@@ -317,20 +360,20 @@ const estilos = StyleSheet.create({
     backgroundColor: cores.branco,
     borderRadius: 40,
     paddingVertical: 12,
-    paddingHorizontal: 22,
+    paddingHorizontal: 14,
   },
 
   logo: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 10,
+    //gap: 10,
   },
 
   logo_imagem: {
-    width: 50,
-    height: 50,
-    overflow: 'hidden',
+    width: 120,
+    height: 60,
+    marginRight: 6,
   },
 
   textoLogo: {
@@ -341,6 +384,7 @@ const estilos = StyleSheet.create({
 
   linksMenu: {
     flexDirection: 'row',
+    paddingRight: 15,
     gap: 20,
   },
 
@@ -610,6 +654,18 @@ const estilos = StyleSheet.create({
   textoRodape: {
     color: cores.rosaClaro,
     fontSize: 14,
+  },
+
+  conteudoAcao: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 28,
+  },
+
+  textoAcaoCarrossel: {
+    flex: 1,
+    maxWidth: 420,
   },
 
 });

@@ -70,7 +70,7 @@ export const cores = {
   rosaMedio: '#E0568D',
   rosaClaro: '#FBD3E3',
   rosaMuitoClaro: '#FFF5F9', // fundo suave das seções claras
-  roxoEscuro: '#3A0F4F',
+  roxoEscuro: '#340d37',
   preto: '#1A0B1F',
   branco: '#FFFFFF',
 };
