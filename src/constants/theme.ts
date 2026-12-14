@@ -63,3 +63,14 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+//Visual do projeto
+export const cores = {
+  rosaEscuro: '#C2185B',
+  rosaMedio: '#E0568D',
+  rosaClaro: '#FBD3E3',
+  rosaMuitoClaro: '#FFF5F9', // fundo suave das seções claras
+  roxoEscuro: '#3A0F4F',
+  preto: '#1A0B1F',
+  branco: '#FFFFFF',
+};

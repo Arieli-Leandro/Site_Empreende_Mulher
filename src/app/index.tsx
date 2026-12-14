@@ -1,46 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
-
-
-//barra de navegação
-//separar a home em telas e colocar animação de rolamento
-
-//conteúdo do site (1)
-//metade da tela escrita sobre o projeto, outra metade com imagens de mulheres empreendedoras
-
-
-//conteúdo do site (3)
-//Participantes, no meio eu quero um retângulo em pé que vou por as fotos de cada participante, tanto no lado esquerdo quando o direito vai ter uma flecha pra passar cada pessoa da equipe mas antes do lugar que tem as flechas vai ter um texto falando sobre o nome do participante, o que ele é (participante/coordenador), o tempo que atuou e as coisas que fez no projeto
-//Também quero colocar aquelas bolinhas que ficam em baixo das fotos para poder clicar nas bolinhas e trocar de participante
-
-//conteúdo do site (4)
-//uma parte falando sobre como entrar em contato e para finalizar um footer
-
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Image, ImageSourcePropType, Linking, ScrollView, TouchableOpacity, useWindowDimensions } from 'react-native';
+import { Animated, Image, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { cores } from '../constants/theme';
+import { Acao, MolduraFotoProps, Participante } from './type'; // Importa o tipo Participante do arquivo type.ts
 
-//Visual do projeto -> Migrar para uma arquitetura type
-const cores = {
-  rosaEscuro: '#C2185B',
-  rosaMedio: '#E0568D',
-  rosaClaro: '#FBD3E3',
-  rosaMuitoClaro: '#FFF5F9', // fundo suave das seções claras
-  roxoEscuro: '#3A0F4F',
-  preto: '#1A0B1F',
-  branco: '#FFFFFF',
-};
-
-//conteúdo do site (2)
-//falasse sobre as ações do projeto e o que desenvolvemos até o período atual(pode ser nesse momento só '-> Colocar aqui imagem da oficina tal' porque essa não é  aversão oficial)
-
-// Tipo que descreve como é cada participante da equipe
-type Participante = {
-  nome: string;
-  funcao: string; // "Coordenadora", "Participante"...
-  tempoDeAtuacao: string;
-  atividades: string;
-  foto?: ImageSourcePropType; // opcional. Ex.: require('../assets/fotos/maria.jpg')
-};
 
 // Lista da equipe: para adicionar alguém, copie um bloco { ... } e cole abaixo
 const participantes: Participante[] = [
@@ -52,13 +15,6 @@ const participantes: Participante[] = [
   },
   
 ];
-
-// Ações do projeto (seção 2). Troque o texto "foto" pela imagem real quando tiver
-type Acao = {
-  titulo: string;
-  descricao: string;
-  foto?: ImageSourcePropType;
-};
 
 const acoes: Acao[] = [
   {
@@ -77,14 +33,6 @@ const itensMenu: { chave: ChaveSecao; rotulo: string }[] = [
   { chave: 'contato', rotulo: 'Contato' },
 ];
 
-type MolduraFotoProps = {
-  foto?: ImageSourcePropType;
-  texto: string;
-  largura: number;
-  altura: number;
-  redonda?: boolean;
-  cor?: string;
-};
 
 function MolduraFoto({ foto, texto, largura, altura, redonda, cor }: MolduraFotoProps) {
   const estiloBase = {
@@ -164,9 +112,10 @@ export default function TelaInicial() {
       {/*Barra de Navegação*/}
       <View style={estilos.areaBarraNavegacao} pointerEvents="box-none">
         <View style={estilos.barraNavegacao}>
-          {/* Logo: bolinha rosa + nome do projeto (some o nome em telas pequenas) */}
           <TouchableOpacity style={estilos.logo} onPress={() => rolarParaSecao('inicio')}>
-            <View style={estilos.bolinhaLogo} />
+            <View style={estilos.logo_imagem}>
+              <Image source={require('../../assets/images/logo_empreende.png')} style={{width: 45, height: 50}}/>
+            </View>
             {telaLarga && <Text style={estilos.textoLogo}>Empreende + Mulher</Text>}
           </TouchableOpacity>
 
@@ -374,16 +323,14 @@ const estilos = StyleSheet.create({
   logo: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 10,
   },
 
-  bolinhaLogo: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    backgroundColor: cores.rosaEscuro,
-    borderWidth: 5,
-    borderColor: cores.rosaClaro,
+  logo_imagem: {
+    width: 50,
+    height: 50,
+    overflow: 'hidden',
   },
 
   textoLogo: {
