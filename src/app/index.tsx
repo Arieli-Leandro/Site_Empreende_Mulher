@@ -2,7 +2,7 @@ import AntDesign from '@expo/vector-icons/AntDesign';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Image, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
-import { cores } from '../constants/theme';
+import { cores, coresTransicaoA } from '../constants/theme';
 import { Acao, MolduraFotoProps, Participante } from './type'; // Importa o tipo Participante do arquivo type.ts
 // Lista da equipe: para adicionar alguém, copie um bloco { ... } e cole abaixo
 const participantes: Participante[] = [
@@ -140,7 +140,6 @@ const acaoAtual = acoes[indiceAcao];
             {telaLarga && <Text style={estilos.textoLogo}>Empreende + Mulher</Text>}
           </TouchableOpacity>
 
-          {/* Links do menu, gerados a partir da lista "itensMenu" */}
           <View style={estilos.linksMenu}>
             {itensMenu.map((item) => (
               <TouchableOpacity key={item.chave} onPress={() => rolarParaSecao(item.chave)}>
@@ -156,43 +155,34 @@ const acaoAtual = acoes[indiceAcao];
         {/*Sobre o projeto*/}
 
         <LinearGradient
-          colors={[cores.roxoEscuro, cores.rosaEscuro, cores.rosaMedio]}
+          colors={[coresTransicaoA.RosaMeioTermo, coresTransicaoA.RosaClaro, coresTransicaoA.Chiclete, coresTransicaoA.BubblegumPink]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
-          style={[estilos.secao, { minHeight: alturaTela }]}
+          style={estilos.secao}
           onLayout={(e) => aoMedirSecao('inicio', e.nativeEvent.layout.y)}
         >
 
-          <Animated.View
-            style={[
-              estilos.conteudoDividido,
-              { flexDirection: telaLarga ? 'row' : 'column' },
-              { opacity: opacidadeInicio, transform: [{ translateY: deslocamentoInicio }] },
-            ]}
-          >
+          <Animated.View style={[estilos.conteudoDividido, { flexDirection: telaLarga ? 'row' : 'column' }, { opacity: opacidadeInicio, transform: [{ translateY: deslocamentoInicio }] },]}>
             {/* Metade da tela: texto sobre o projeto */}
-            <View style={estilos.metade}>
-              <Text style={estilos.etiquetaInicio}>Projeto de extensão</Text>
-              <Text style={[estilos.tituloGrande, { fontSize: telaLarga ? 56 : 38 }]}>
-                Empreende + Mulher
-              </Text>
-              <Text style={estilos.subtituloInicio}>
-                Apoio técnico para o fortalecimento de mulheres empreendedoras.
-              </Text>
+            <View style={estilos.colunaTexto}>
+
+              <Text style={estilos.tituloGrande} numberOfLines={1} adjustsFontSizeToFit> Empreende + Mulher </Text>
+              <Text style={estilos.subtituloInicio}> Apoio técnico para o fortalecimento de mulheres empreendedoras. </Text>
+
               <Text style={estilos.textoInicio}>
-                {/* TROQUE pelo texto oficial do projeto */}
-                Aqui vai a descrição do projeto: quem somos, qual é o nosso objetivo, quem
-                atendemos e como nossas ações ajudam mulheres a tirar seus negócios do papel e
-                a fazê-los crescer.
+                O Empreende + Mulher é um projeto de extensão da Universidade Tecnológica Federal do Paraná (UTFPR), Câmpus Apucarana, que tem como objetivo fortalecer o empreendedorismo feminino por meio de apoio técnico, orientação e soluções tecnológicas.
+                O projeto atua em parceria com mulheres empreendedoras, oferecendo suporte em áreas como gestão, organização financeira, identidade visual, planejamento e desenvolvimento de ferramentas digitais. Por meio da integração entre universidade e comunidade, buscamos contribuir para o crescimento dos pequenos negócios, incentivando a autonomia, a valorização e o protagonismo das mulheres empreendedoras.
               </Text>
+
               <TouchableOpacity style={estilos.botaoPrincipal} onPress={() => rolarParaSecao('acoes')}>
                 <Text style={estilos.textoBotaoPrincipal}>Conheça nossas ações</Text>
               </TouchableOpacity>
+
             </View>
 
             {/* Outra metade: fotos de mulheres empreendedoras*/}
-            <View style={[estilos.metade, estilos.areaFotosInicio]}>
-              
+            <View style={[estilos.colunaImagem, estilos.areaFotosInicio]}>
+                <Image source={require('../../assets/images/imagem_intro_proj_maior.png')} style={estilos.imagem_intro} /> 
             </View>
           </Animated.View>
         </LinearGradient>
@@ -347,7 +337,7 @@ const estilos = StyleSheet.create({
     right: 0,
     zIndex: 10,
     alignItems: 'center',
-    paddingHorizontal: 16,
+    paddingTop: 20,
   },
 
   barraNavegacao: {
@@ -361,6 +351,11 @@ const estilos = StyleSheet.create({
     borderRadius: 40,
     paddingVertical: 12,
     paddingHorizontal: 14,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 10,
+    elevation: 9,
   },
 
   logo: {
@@ -397,9 +392,7 @@ const estilos = StyleSheet.create({
 
   // ----- Seções (estilo comum) -----
   secao: {
-    paddingTop: 120, // espaço para a barra de navegação não cobrir o conteúdo
-    paddingBottom: 60,
-    paddingHorizontal: 24,
+    paddingTop: 26, // espaço para a barra de navegação não cobrir o conteúdo
     overflow: 'hidden',
   },
 
@@ -423,20 +416,11 @@ const estilos = StyleSheet.create({
     alignSelf: 'center',
   },
 
-
-  circuloFundo: {
-    position: 'absolute',
-    borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-  },
-
   conteudoDividido: {
-    flex: 1,
     width: '100%',
     maxWidth: 1100,
     alignSelf: 'center',
     alignItems: 'center',
-    gap: 40,
   },
 
   metade: {
@@ -444,8 +428,21 @@ const estilos = StyleSheet.create({
     width: '100%',
   },
 
+  colunaTexto: {
+    flex: 1,
+    width: '100%',
+    paddingRight: 16,
+    paddingBottom: 40,
+    alignSelf: 'center',
+  },
+
+  colunaImagem: {
+    flex: 1.4,
+    width: '100%',
+  },
+
   areaFotosInicio: {
-    minHeight: 460, // altura da área onde as fotos redondas ficam sobrepostas
+    minHeight: 300, 
   },
 
   etiquetaInicio: {
@@ -463,27 +460,29 @@ const estilos = StyleSheet.create({
   tituloGrande: {
     color: cores.branco,
     fontWeight: '800',
-    marginBottom: 12,
+    fontSize: 42,
+    marginBottom: 10,
   },
 
   subtituloInicio: {
-    color: cores.rosaClaro,
-    fontSize: 22,
+    color: "#ffffff",
+    fontSize: 20,
     fontWeight: '600',
     marginBottom: 16,
   },
 
   textoInicio: {
     color: cores.branco,
-    fontSize: 17,
-    lineHeight: 26,
-    maxWidth: 520,
+    fontSize: 16,
+    textAlign: 'left',
+    lineHeight: 22,
+    maxWidth: 400,
     marginBottom: 28,
   },
 
-  // ----- Botões -----
   botaoPrincipal: {
     alignSelf: 'flex-start',
+    alignItems: 'center',
     backgroundColor: cores.branco,
     borderRadius: 30,
     paddingVertical: 14,
@@ -491,8 +490,9 @@ const estilos = StyleSheet.create({
   },
 
   textoBotaoPrincipal: {
-    color: cores.rosaEscuro,
+    color: "#000000",
     fontWeight: '700',
+    textAlign: 'center',
     fontSize: 16,
   },
 
@@ -667,5 +667,12 @@ const estilos = StyleSheet.create({
     flex: 1,
     maxWidth: 420,
   },
+
+  imagem_intro:{
+    width: 960,
+    height: 825,
+    resizeMode: 'contain',
+  },
+
 
 });

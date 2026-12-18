@@ -71,6 +71,24 @@ export const cores = {
   rosaClaro: '#FBD3E3',
   rosaMuitoClaro: '#FFF5F9', // fundo suave das seções claras
   roxoEscuro: '#340d37',
-  preto: '#1A0B1F',
+  preto_azulado: '#1A0B1F',
+  preto: '#000000',
   branco: '#FFFFFF',
 };
+
+export const coresTransicaoA = {
+  MagentaEscuro: '#ac0053',
+  MagentaClaro: '#c0005c',
+  RosaEscuro: '#d30066',
+  RosaClaro: '#e7006f',
+  Chiclete: '#fa0079',
+  VinhoEscuro: '#4a0024',
+  VinhoClaro: '#5e002d',
+  MeioTermoVinho: '#850040',
+  RosaMeioTermo: '#980049',
+  SoftBlush: '#ffdbdb',
+  PastelPink: '#fdc3d1',
+  BabyPink: '#fda8bf',
+  BubblegumTint: '#fb8cac',
+  BubblegumPink: '#ff5c89',
+}
